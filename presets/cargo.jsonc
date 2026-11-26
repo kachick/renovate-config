@@ -2,10 +2,14 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "kachick's Renovate configuration for Rust / Cargo",
   "cargo": {
-    "enabled": true
+    "enabled": true,
+    // Prefer "bump" (like Dependabot's versioning-strategy: increase) to update Cargo.toml and Cargo.lock together while keeping caret ranges.
+    // However, "bump" skips `cargo update --precise`, so Cargo can resolve Cargo.lock to a newer version that has not passed minimumReleaseAge, causing Artifact update errors.
+    // Use "auto" (which uses "update-lockfile" for caret ranges) until Renovate supports exact versions or Cargo's min-publish-age (Rust 1.100.0+) is active; revisit when fixed:
+    // https://github.com/renovatebot/renovate/issues/41624
+    // https://github.com/rust-lang/cargo/pull/17335
+    "rangeStrategy": "auto"
   },
-  // Use rangeStrategy "bump" so Renovate updates Cargo.toml together with Cargo.lock instead of lockfile-only.
-  "rangeStrategy": "bump",
   "minimumReleaseAge": "7 days",
   "vulnerabilityAlerts": {
     "enabled": true,
