@@ -43,6 +43,9 @@
   "cargo": {
     "enabled": false
   },
+  "gemspec": {
+    "enabled": false
+  },
   "gomod": {
     "enabled": false
   },

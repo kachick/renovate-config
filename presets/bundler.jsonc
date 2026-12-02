@@ -2,10 +2,13 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "kachick's Renovate configuration for Ruby / Bundler",
   "bundler": {
+    "enabled": true,
+    // Keep "bump" scoped to Gemfile so gemspec ranges do not raise minimum versions automatically.
+    "rangeStrategy": "bump"
+  },
+  "gemspec": {
     "enabled": true
   },
-  // Use rangeStrategy "bump" (equivalent to Dependabot's versioning-strategy: increase) to update Gemfile/gemspec constraints.
-  "rangeStrategy": "bump",
   "minimumReleaseAge": "7 days",
   "vulnerabilityAlerts": {
     "enabled": true,
