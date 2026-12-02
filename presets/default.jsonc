@@ -1,7 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "kachick's default Renovate configuration",
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   // Include GitHub Actions and dprint by default to minimize API requests and maintenance across all repositories.
   "extends": [
     ":semanticCommitsDisabled",
