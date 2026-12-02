@@ -23,6 +23,19 @@
   "nix": {
     "enabled": false
   },
+  // Disable runtime version file managers since toolchains are managed via Nix.
+  "nodenv": {
+    "enabled": false
+  },
+  "nvm": {
+    "enabled": false
+  },
+  "ruby-version": {
+    "enabled": false
+  },
+  "rust-toolchain": {
+    "enabled": false
+  },
   // Keep language-specific managers disabled by default so they are only enabled via dedicated presets.
   "bundler": {
     "enabled": false
